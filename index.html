@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+< lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>letta - Kesan Romantik</title>
+  <style>
+    :root {
+      --matrix-txt: #ff69b4; /* Warna merah jambu / pink */
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0d0d0d;
+      overflow: hidden;
+      font-family: 'Arial', sans-serif;
+    }
+
+    canvas {
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+
+    /* Bekas utama untuk susunan teks di tengah */
+    .container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      text-align: center;
+      pointer-events: none; /* Supaya tidak mengganggu klik/interaction */
+      width: 100%;
+    }
+
+    /* Style untuk Tajuk Besar "LETTA" */
+    .title-zaza {
+      font-size: 5rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 8px;
+      text-shadow: 
+        0 0 10px #ff69b4,
+        0 0 20px #ff69b4,
+        0 0 40px #ff1493,
+        0 0 80px #ff1493;
+      animation: pulse 2s infinite alternate;
+    }
+
+    /* Sub-teks atau gabungan gaya daripada gambar asal */
+    .Love__You {
+      color: var(--matrix-txt);
+      font-family: monospace;
+      font-size: 1.5rem;
+      margin-top: 15px;
+      letter-spacing: 3px;
+      text-shadow: 0 0 5px var(--matrix-txt);
+    }
+
+    /* Animasi denyutan/sinar pada tajuk */
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+        text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff69b4, 0 0 40px #ff1493;
+      }
+      100% {
+        transform: scale(1.05);
+        text-shadow: 0 0 15px #ff69b4, 0 0 30px #ff69b4, 0 0 60px #ff1493, 0 0 90px #ff1493;
+      }
+    }
+
+    /* Pelarasan saiz font untuk skrin telefon bimbit */
+    @media (max-width: 600px) {
+      .title-nanas {
+        font-size: 3.5rem;
+        letter-spacing: 5px;
+      }
+      .Love__You {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Kanvas Latar Belakang Matrix -->
+  <canvas id="canvas"></canvas>
+
+  <!-- Tajuk & Teks di Tengah Skrin -->
+  <div class="container">
+    <h1 class="title-zaza">LETTA</h1>
+    <div class="Love__You">HAPPY GF DAY</div>
+  </div>
+
+  <script>
+    // JS untuk kesan pergerakan teks Matrix 'My Love'
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const text = "Love You";
+    const fontSize = 16;
+    const columns = Math.floor(canvas.width / (fontSize * 3));
+    const drops = [];
+
+    for (let i = 0; i < columns; i++) {
+      drops[i] = Math.random() * canvas.height;
+    }
+
+    function draw() {
+      ctx.fillStyle = 'rgba(13, 13, 13, 0.1)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#ff69b4';
+      ctx.font = fontSize + 'px monospace';
+
+      for (let i = 0; i < drops.length; i++) {
+        const x = i * fontSize * 3.5;
+        const y = drops[i] * fontSize;
+
+        ctx.fillText(text, x, y);
+
+        if (y > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+    }
+
+    // Kelajuan animasi (33ms)
+    setInterval(draw, 33);
+  </script>
+  
+</body>
+</html>
